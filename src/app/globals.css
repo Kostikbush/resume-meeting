@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f2ee;
+  --border-hairline: #e5e4df;
+  --border-strong: #d1d0c9;
+  --ink-primary: #161615;
+  --ink-secondary: #575652;
+  --ink-muted: #87857f;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -15%,
+      rgba(24, 24, 27, 0.035),
+      transparent
+    );
+  }
+
+  ::selection {
+    background-color: #18181b;
+    color: #ffffff;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+.animate-soft-pulse {
+  animation: shimmer 1.8s ease-in-out infinite;
+}
